@@ -1,0 +1,24 @@
+{
+  "name": "make-it-playable",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "desktop",
+    "web",
+    "extension"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck -w shared && npm run typecheck -w desktop && npm run typecheck -w web && npm run typecheck -w extension",
+    "build:web": "npm run build -w web",
+    "build:extension": "npm run build -w extension",
+    "build:desktop": "npm run build -w desktop",
+    "dev:web": "npm run dev -w web",
+    "dev:desktop": "npm run dev -w desktop",
+    "test:shared": "tsx tests/shared-smoke.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^5.8.3"
+  }
+}

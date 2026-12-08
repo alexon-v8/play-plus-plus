@@ -1,0 +1,23 @@
+{
+  "name": "@make-it-playable/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "node scripts/build.mjs --watch",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@make-it-playable/shared": "*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.305",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "@make-it-playable/desktop",
+  "version": "0.1.0",
+  "description": "Play++ Desktop Arcade Launcher",
+  "author": "Play++",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "build:electron": "tsc -p tsconfig.electron.json --noEmit && node scripts/build-electron.mjs",
+    "build": "vite build && npm run build:electron",
+    "pack:win": "npm run build && electron-builder --win",
+    "dev": "concurrently -k \"vite\" \"npm run build:electron && electron .\""
+  },
+  "build": {
+    "appId": "com.playpp.desktop",
+    "productName": "Play++",
+    "electronVersion": "35.7.5",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build/icon.png",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "protocols": {
+      "name": "Play++ Protocol",
+      "schemes": [
+        "playpp"
+      ]
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "dir",
+        "nsis"
+      ]
+    }
+  },
+  "dependencies": {
+    "@make-it-playable/shared": "*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.2.0"
+  }
+}

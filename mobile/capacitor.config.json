@@ -1,0 +1,8 @@
+{
+  "appId": "com.playpp.arcade",
+  "appName": "Play++",
+  "webDir": "../web/dist",
+  "android": {
+    "allowMixedContent": true
+  }
+}

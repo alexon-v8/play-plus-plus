@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Play++ — Turn Any URL or Code Into a Playable Game</title>
+    <link rel="icon" type="image/png" href="desktop/build/icon.png" />
+    <style>
+      :root {
+        --bg: #070a14;
+        --surface: #11172a;
+        --surface-2: #18213b;
+        --border: rgba(148, 163, 184, 0.18);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --cyan: #38bdf8;
+        --pink: #f472b6;
+        --purple: #818cf8;
+        --green: #34d399;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: radial-gradient(circle at top right, #1b1642 0%, var(--bg) 55%);
+        color: var(--text);
+        font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+      }
+      a {
+        color: var(--cyan);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px 20px 64px;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 20px;
+      }
+      .brand img {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        flex-wrap: wrap;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 14px;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn:hover {
+        text-decoration: none;
+        border-color: rgba(56, 189, 248, 0.5);
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--cyan), var(--purple));
+        color: #060913;
+        border-color: transparent;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 32px;
+        align-items: center;
+        padding: 48px 0 36px;
+      }
+      @media (max-width: 820px) {
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .hero-actions {
+          justify-content: center;
+        }
+      }
+      .kicker {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--cyan);
+        background: rgba(56, 189, 248, 0.12);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+      }
+      h1 {
+        margin: 0 0 14px;
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, var(--cyan), var(--pink));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero-sub {
+        color: var(--muted);
+        font-size: 17px;
+        margin: 0 0 24px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .hero-logo-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+      .hero-logo-card img {
+        width: 150px;
+        height: 150px;
+        border-radius: 28px;
+      }
+      .section-title {
+        font-size: 24px;
+        font-weight: 800;
+        margin: 40px 0 16px;
+        letter-spacing: -0.02em;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .badge {
+        display: inline-block;
+        width: fit-content;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: rgba(129, 140, 248, 0.16);
+        color: #c7d2fe;
+        border: 1px solid rgba(129, 140, 248, 0.35);
+      }
+      .card h3 {
+        margin: 4px 0 0;
+        font-size: 17px;
+      }
+      .card p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .sandbox {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 105px;
+        background: #080c18;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        color: var(--text);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px;
+      }
+      .pattern-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 10px;
+      }
+      .pattern-chip {
+        background: #0b1020;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 12px;
+      }
+      code {
+        background: rgba(148, 163, 184, 0.14);
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px;
+      }
+      footer {
+        margin-top: 56px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="nav">
+        <div class="brand">
+          <img src="desktop/build/icon.png" alt="Play++ icon" />
+          <span>Play++</span>
+        </div>
+        <div class="nav-links">
+          <a href="#modes">6 Game Modes</a>
+          <a href="#platforms">Platforms</a>
+          <a href="#preview">Pattern Preview</a>
+          <a class="btn btn-primary" href="https://github.com/alexon-v8/play-plus-plus">GitHub Repo</a>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <div>
+          <span class="kicker">playpp:// Multi-Platform Arcade Engine</span>
+          <h1>Turn Any URL or Code Into a <span class="gradient-text">Playable Game</span></h1>
+          <p class="hero-sub">
+            Play++ extracts structure, headings, every code/text line, and metadata from any webpage
+            and compiles it into 6 deterministic 60fps 2D &amp; 3D mini-games with electric-guitar
+            band music, desktop launcher, Chrome extension, and Android APK.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/alexon-v8/play-plus-plus#getting-started">Get Started</a>
+            <a class="btn" href="https://github.com/alexon-v8/play-plus-plus/blob/main/README.md">Read Docs</a>
+          </div>
+        </div>
+        <div class="hero-logo-card">
+          <img src="desktop/build/icon.png" alt="Play++ Logo" />
+          <strong>Play++</strong>
+          <span style="font-size: 13px; color: var(--muted)">Desktop · Web · Extension · Android</span>
+        </div>
+      </section>
+
+      <h2 id="modes" class="section-title">6 Playable Game &amp; Simulation Modes</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="badge">platformer_2d</span>
+          <h3>2D Platformer</h3>
+          <p>Section headings become tiered platforms, stats spawn as fact coins, and risks patrol as hazards. Includes coyote time and Shift dash.</p>
+        </article>
+        <article class="card">
+          <span class="badge">rhythm_runner_2d</span>
+          <h3>Geometry Dash</h3>
+          <p>Beat-synced auto-runner with tiles, spikes, bounce pads, yellow rings, coins, and flight ship portals driven by the band soundtrack.</p>
+        </article>
+        <article class="card">
+          <span class="badge">lane_runner_3d</span>
+          <h3>3D Lane Runner</h3>
+          <p>End-based Three.js 3-lane spacecraft run toward a 100% Black-Hole Escape Portal with neon rails, starfields, and billboards.</p>
+        </article>
+        <article class="card">
+          <span class="badge">dungeon_crawl_2d</span>
+          <h3>Dungeon Crawl</h3>
+          <p>Each section becomes an interconnected chamber with Insight Keys, link-locked doors, guardians, and a Thesis Boss.</p>
+        </article>
+        <article class="card">
+          <span class="badge">concept_blaster</span>
+          <h3>Concept Blaster</h3>
+          <p>Arcade shooter where you blast false claims and collect verified facts for combo multipliers.</p>
+        </article>
+        <article class="card">
+          <span class="badge">explorable_toy</span>
+          <h3>Physics Toy</h3>
+          <p>Interactive SVG/2D physics sandbox powered by a zero-eval math parser with live sliders and Aha! takeaways.</p>
+        </article>
+      </div>
+
+      <h2 id="platforms" class="section-title">4 Native &amp; Web Targets</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="badge">/desktop</span>
+          <h3>Windows PC Launcher</h3>
+          <p>Electron + React launcher with zero-CORS <code>fetch()</code>, local <code>library.json</code> persistence, <code>playpp://</code> protocol, and <code>127.0.0.1:47832</code> handoff.</p>
+        </article>
+        <article class="card">
+          <span class="badge">/web</span>
+          <h3>Web Studio &amp; /play</h3>
+          <p>Browser studio and standalone <code>/play#data=...</code> player with offline deterministic compilation and optional Gemini/OpenAI enrichment.</p>
+        </article>
+        <article class="card">
+          <span class="badge">/extension</span>
+          <h3>Chrome Extension (MV3)</h3>
+          <p>Floating selection pill opening an isolated Shadow DOM mini-player (zero Three.js bloat) with desktop &amp; Mobile Chrome touch controls.</p>
+        </article>
+        <article class="card">
+          <span class="badge">/mobile</span>
+          <h3>Android App (.apk)</h3>
+          <p>Capacitor + Gradle Android build (<code>com.playpp.arcade</code>) with <code>playpp://</code> deep-link intent filters and touch controls.</p>
+        </article>
+      </div>
+
+      <h2 id="preview" class="section-title">Every-Line Pattern Compiler Preview</h2>
+      <div class="sandbox">
+        <p style="margin: 0; font-size: 14px; color: var(--muted)">
+          Paste code or article lines below to see how Play++ maps every line into deterministic level patterns:
+        </p>
+        <textarea id="codeInput">function escapeVelocity(mass, radius) {
+  const G = 6.674e-11;
+  if (radius <= 0) throw new Error("Invalid radius!");
+  return Math.sqrt((2 * G * mass) / radius);
+}</textarea>
+        <div id="patternOut" class="pattern-list"></div>
+      </div>
+
+      <footer>
+        <span>Play++ · TypeScript Monorepo</span>
+        <span>
+          <a href="https://github.com/alexon-v8/play-plus-plus">github.com/alexon-v8/play-plus-plus</a>
+        </span>
+      </footer>
+    </div>
+
+    <script>
+      const input = document.getElementById('codeInput');
+      const out = document.getElementById('patternOut');
+      function renderPatterns() {
+        const lines = input.value.split(/\r?\n/).filter((l) => l.trim().length > 0);
+        out.innerHTML = lines
+          .map((line, i) => {
+            const indent = line.length - line.trimStart().length;
+            const hasNum = /\d/.test(line);
+            const hasBang = /[!?]/.test(line);
+            const hasBrace = /[{}()]/.test(line);
+            const tag = hasBang
+              ? 'Hazard / Spike + Bounce'
+              : hasNum
+                ? 'Fact Coin + Numeric Gate'
+                : hasBrace
+                  ? 'Portal / Tiered Platform'
+                  : 'Runner Block + Quote';
+            return `<div class="pattern-chip"><strong>Line ${i + 1}</strong> · indent ${indent}<br/><span style="color:#38bdf8">${tag}</span></div>`;
+          })
+          .join('');
+      }
+      input.addEventListener('input', renderPatterns);
+      renderPatterns();
+    </script>
+  </body>
+</html>
